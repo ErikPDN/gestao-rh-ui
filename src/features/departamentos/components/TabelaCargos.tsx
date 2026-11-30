@@ -1,5 +1,6 @@
 import { Edit, PowerOff } from 'lucide-react'
 import type { CargoResponse } from '../../funcionarios/types/cargo-response'
+import { TabelaCargosSkeleton } from './TabelaCargosSkeleton'
 
 interface TabelaCargosProps {
   isLoading: boolean
@@ -17,7 +18,7 @@ export const TabelaCargos = ({
   return (
     <div className="overflow-x-auto rounded-xl border border-zinc-300">
       {isLoading ? (
-        <></>
+        <TabelaCargosSkeleton />
       ) : (
         <>
           {cargos && cargos.length !== 0 && (

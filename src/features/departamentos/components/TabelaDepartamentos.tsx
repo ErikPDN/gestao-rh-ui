@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { statusToStatusDepartamento } from '../../../lib/utils/status-to-status-departamento'
 import type { DepartamentoResponse } from '../types/departamento-response'
 import { BadgeStatusDepartamento } from './BadgeStatusDepartamento'
+import { TabelaDepartamentosSkeleton } from './TabelaDepartamentosSkeleton'
 
 interface TabelaDepartamentosProps {
   isLoading: boolean
@@ -12,7 +13,7 @@ export const TabelaDepartamentos = ({ isLoading, departamentos }: TabelaDepartam
   return (
     <div className="overflow-x-auto rounded-xl border border-zinc-300">
       {isLoading ? (
-        <></>
+        <TabelaDepartamentosSkeleton />
       ) : (
         <table className="w-full text-left">
           <thead>

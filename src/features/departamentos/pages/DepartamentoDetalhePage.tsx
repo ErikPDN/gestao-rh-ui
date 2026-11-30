@@ -20,6 +20,7 @@ import { EditCargoModal } from '../components/EditCargoModal'
 import { useDesativarCargoMutation } from '../hooks/useDesativarCargoMutation'
 import { useGetFuncionariosQuery } from '../../funcionarios/hooks/useGetFuncionariosQuery'
 import { CadastrarFuncionarioModal } from '../../funcionarios/components/CadastrarFuncionarioModal'
+import { DepartamentoDetalheSkeleton } from '../components/DepartamentoDetalheSkeleton'
 
 export default function DepartamentoDetalhePage() {
   const { id } = useParams()
@@ -33,8 +34,11 @@ export default function DepartamentoDetalhePage() {
   const [isModalNovoFuncionarioOpen, setIsModalNovoFuncionarioOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('cargos')
 
-  // TODO: Criar skeleton para o carregamento do departamento (isLoading de useGetDepartamentoQuery)
-  const { data: departamento, isError } = useGetDepartamentoQuery(id as string)
+  const {
+    data: departamento,
+    isLoading: isDepartamentoLoading,
+    isError,
+  } = useGetDepartamentoQuery(id as string)
   const { data: cargos, isLoading: isCargosLoading } = useGetCargosQuery(id as string)
   const { data: funcionarios, isLoading: isFuncionariosLoading } = useGetFuncionariosQuery({
     departamentoId: id as string,
@@ -50,6 +54,9 @@ export default function DepartamentoDetalhePage() {
   )
 
   const isAtivo = departamento?.ativo === true
+  const gestorAvatarUrl = funcionarios?.data.find(
+    (funcionario) => funcionario.id === departamento?.gestorId,
+  )?.avatarUrl
 
   useEffect(() => {
     if (isError) toast.error('Não foi possível carregar os detalhes do departamento.')
@@ -86,6 +93,8 @@ export default function DepartamentoDetalhePage() {
     })
   }
 
+  if (isDepartamentoLoading) return <DepartamentoDetalheSkeleton />
+
   return (
     <div className="flex flex-1 flex-col space-y-6">
       <div className="flex items-center justify-between">
@@ -121,7 +130,7 @@ export default function DepartamentoDetalhePage() {
           departamentoId={departamento.id}
           gestorId={departamento.gestorId}
           gestorNome={departamento.gestorNome}
-          gestorAvatarUrl={departamento.gestorAvatarUrl}
+          gestorAvatarUrl={gestorAvatarUrl}
           gestorCargo={departamento.gestorCargo}
         />
       )}

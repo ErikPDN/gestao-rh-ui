@@ -11,6 +11,8 @@ import { ConfirmDialog } from '../../../components/ConfirmDialog'
 import { useDemitirFuncionarioMutation } from '../hooks/useDemitirFuncionarioMutation'
 import { dateFormatter } from '../../../lib/utils/date-formattet'
 import { DetalhesFuncionario } from '../components/DetalhesFuncionario'
+import { DetalhesFuncionarioSkeleton } from '../components/DetalhesFuncionarioSkeleton'
+import { CabecalhoFuncionarioSkeleton } from '../components/CabecalhoFuncionarioSkeleton'
 
 export default function FuncionarioDetalhePage() {
   const { id: funcionarioId } = useParams()
@@ -34,11 +36,24 @@ export default function FuncionarioDetalhePage() {
     })
   }
 
+  if (isLoading) {
+    return (
+      <div className="flex flex-1 flex-col space-y-6">
+        <CabecalhoFuncionarioSkeleton />
+        <DetalhesFuncionarioSkeleton />
+      </div>
+    )
+  }
+
   return (
     <div className="flex flex-1 flex-col space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Avatar funcionarioNome={funcionario?.nome || ''} size="lg" />
+          <Avatar
+            funcionarioNome={funcionario?.nome || ''}
+            size="lg"
+            avatarUrl={funcionario?.avatarUrl}
+          />
           <div className="flex flex-col space-y-1.5">
             <div className="flex items-center space-x-3">
               <h1 className="text-2xl font-bold">{funcionario?.nome}</h1>
