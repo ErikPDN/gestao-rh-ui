@@ -11,6 +11,8 @@ import { ConfirmDialog } from '../../../components/ConfirmDialog'
 import { useDemitirFuncionarioMutation } from '../hooks/useDemitirFuncionarioMutation'
 import { dateFormatter } from '../../../lib/utils/date-formattet'
 import { DetalhesFuncionario } from '../components/DetalhesFuncionario'
+import { DetalhesFuncionarioSkeleton } from '../components/DetalhesFuncionarioSkeleton'
+import { CabecalhoFuncionarioSkeleton } from '../components/CabecalhoFuncionarioSkeleton'
 
 export default function FuncionarioDetalhePage() {
   const { id: funcionarioId } = useParams()
@@ -32,6 +34,15 @@ export default function FuncionarioDetalhePage() {
         setIsModalDemitirOpen(false)
       },
     })
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-1 flex-col space-y-6">
+        <CabecalhoFuncionarioSkeleton />
+        <DetalhesFuncionarioSkeleton />
+      </div>
+    )
   }
 
   return (
