@@ -1,4 +1,5 @@
 import { Edit, PowerOff } from 'lucide-react'
+import { ValorIndisponivel } from '../../../components/ValorIndisponivel'
 import type { CargoResponse } from '../../funcionarios/types/cargo-response'
 import { TabelaCargosSkeleton } from './TabelaCargosSkeleton'
 
@@ -67,7 +68,9 @@ export const TabelaCargos = ({
                       <span className="text-sm text-zinc-500">{cargo.nivel}</span>
                     </td>
                     <td className="justify-end p-3 text-right">
-                      <span className="text-sm text-zinc-950">{cargo.totalFuncionarios}</span>
+                      <span className="text-sm text-zinc-950">
+                        {cargo.totalFuncionarios ?? <ValorIndisponivel />}
+                      </span>
                     </td>
 
                     <td className="w-12 p-3 text-right">

@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react'
+import { ValorIndisponivel } from '../../../components/ValorIndisponivel'
 
 interface Tabs {
   id: string
@@ -22,7 +23,7 @@ export const TabsDepartamento = ({
   onOpenModalNovoCargo,
   onOpenModalNovoFuncionario,
   totalCargos = 0,
-  totalColaboradores = 0,
+  totalColaboradores,
 }: TabsDepartamentoProps) => {
   return (
     <div className="flex items-center justify-between">
@@ -46,7 +47,7 @@ export const TabsDepartamento = ({
               )}
               {tab.id === 'colaboradores' && (
                 <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-zinc-200 text-xs font-medium text-zinc-700">
-                  {totalColaboradores}
+                  {totalColaboradores ?? <ValorIndisponivel />}
                 </span>
               )}
             </div>

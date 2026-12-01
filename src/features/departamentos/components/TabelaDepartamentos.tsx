@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { ValorIndisponivel } from '../../../components/ValorIndisponivel'
 import { statusToStatusDepartamento } from '../../../lib/utils/status-to-status-departamento'
 import type { DepartamentoResponse } from '../types/departamento-response'
 import { BadgeStatusDepartamento } from './BadgeStatusDepartamento'
@@ -50,7 +51,9 @@ export const TabelaDepartamentos = ({ isLoading, departamentos }: TabelaDepartam
                   </span>
                 </td>
                 <td className="p-3 text-right">
-                  <span className="text-sm text-zinc-500">{departamento.totalFuncionarios}</span>
+                  <span className="text-sm text-zinc-500">
+                    {departamento.totalFuncionarios ?? <ValorIndisponivel />}
+                  </span>
                 </td>
                 <td className="p-3 text-right">
                   <span className="text-sm text-zinc-500">{departamento.totalCargos}</span>

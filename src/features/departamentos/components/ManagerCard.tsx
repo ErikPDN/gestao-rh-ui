@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Avatar } from '../../../components/Avatar'
+import { ValorIndisponivel } from '../../../components/ValorIndisponivel'
 import { Controller, useForm } from 'react-hook-form'
 import {
   updateDepartamentoSchema,
@@ -95,7 +96,9 @@ export const ManagerCard = ({
             <span className="text-sm font-semibold text-gray-800">
               {gestorNome || 'Sem gestor'}
             </span>
-            {gestorCargo && <span className="text-xs text-gray-500">{gestorCargo}</span>}
+            {gestorNome && (
+              <span className="text-xs text-gray-500">{gestorCargo ?? <ValorIndisponivel />}</span>
+            )}
           </div>
         </div>
       )}

@@ -145,7 +145,7 @@ export default function DepartamentoDetalhePage() {
         onOpenModalNovoCargo={() => setIsModalNovoCargoOpen(true)}
         onOpenModalNovoFuncionario={() => setIsModalNovoFuncionarioOpen(true)}
         totalCargos={departamento?.totalCargos ?? cargos?.length ?? 0}
-        totalColaboradores={departamento?.totalFuncionarios ?? funcionarios?.total ?? 0}
+        totalColaboradores={departamento?.totalFuncionarios ?? funcionarios?.total}
       />
 
       <CadastrarCargoModal
