@@ -19,17 +19,17 @@ export default function DashboardPage() {
       </p>
       <MetricSection
         isLoading={isLoading}
-        funcionariosAtivos={dashboardData?.funcionariosAtivos ?? 0}
-        departamentosAtivos={dashboardData?.departamentosAtivos ?? 0}
-        funcionariosDesligados={dashboardData?.funcionariosDesligados ?? 0}
-        departamentosCadastrados={dashboardData?.departamentosCadastrados ?? 0}
-        cargosAtivos={dashboardData?.cargosAtivos ?? 0}
-        folhaSalarialMensal={dashboardData?.folhaSalarialMensal ?? 0}
+        funcionariosAtivos={dashboardData?.funcionariosAtivos}
+        departamentosAtivos={dashboardData?.departamentosAtivos}
+        funcionariosDesligados={dashboardData?.funcionariosDesligados}
+        departamentosCadastrados={dashboardData?.departamentosCadastrados}
+        cargosAtivos={dashboardData?.cargosAtivos}
+        folhaSalarialMensal={dashboardData?.folhaSalarialMensal}
       />
       <DashboardSection
         isLoading={isLoading}
-        admissoesRecentes={dashboardData?.admissoesRecentes ?? []}
-        funcionariosPorDepartamento={dashboardData?.funcionariosPorDepartamento ?? []}
+        admissoesRecentes={dashboardData?.admissoesRecentes}
+        funcionariosPorDepartamento={dashboardData?.funcionariosPorDepartamento}
       />
     </div>
   )

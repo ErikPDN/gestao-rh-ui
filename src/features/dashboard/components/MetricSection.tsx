@@ -3,12 +3,12 @@ import { MetricCard } from './MetricCard'
 import { MetricSkeletonLayout } from './MetricSkeletonLayout'
 
 interface MetricSectionProps {
-  funcionariosAtivos: number
-  departamentosAtivos: number
-  funcionariosDesligados: number
-  departamentosCadastrados: number
-  cargosAtivos: number
-  folhaSalarialMensal: number
+  funcionariosAtivos?: number
+  departamentosAtivos?: number
+  funcionariosDesligados?: number
+  departamentosCadastrados?: number
+  cargosAtivos?: number
+  folhaSalarialMensal?: number
   isLoading: boolean
 }
 
@@ -30,24 +30,38 @@ export const MetricSection = ({
           <MetricCard
             label="Funcionários ativos"
             value={funcionariosAtivos}
-            helperText={`${funcionariosDesligados} desligados`}
+            helperText={
+              funcionariosDesligados !== undefined
+                ? `${funcionariosDesligados} desligados`
+                : undefined
+            }
             navlink="/funcionarios"
           />
           <MetricCard
             label="Departamentos ativos"
             value={departamentosAtivos}
-            helperText={`de ${departamentosCadastrados} cadastrados`}
+            helperText={
+              departamentosCadastrados !== undefined
+                ? `de ${departamentosCadastrados} cadastrados`
+                : undefined
+            }
             navlink="/departamentos"
           />
           <MetricCard
             label="Cargos"
             value={cargosAtivos}
-            helperText={`em ${departamentosAtivos} departamentos`}
+            helperText={
+              departamentosAtivos !== undefined
+                ? `em ${departamentosAtivos} departamentos`
+                : undefined
+            }
             navlink="/departamentos"
           />
           <MetricCard
             label="Folha salarial mensal"
-            value={formatCurrency(folhaSalarialMensal)}
+            value={
+              folhaSalarialMensal !== undefined ? formatCurrency(folhaSalarialMensal) : undefined
+            }
             helperText="soma dos salários ativos"
             navlink="/funcionarios"
           />

@@ -5,10 +5,11 @@ import { DashboardChart } from './DashboardChart'
 import type { Admissoes } from '../types/admissoes.interface'
 import type { FuncionarioDepartamento } from '../types/funcionario-departamento'
 import { DashboardSkeleton } from './DashboardSkeleton'
+import { EstadoIndisponivel } from './EstadoIndisponivel'
 
 interface DashboardSectionProps {
-  funcionariosPorDepartamento: FuncionarioDepartamento[]
-  admissoesRecentes: Admissoes[]
+  funcionariosPorDepartamento?: FuncionarioDepartamento[]
+  admissoesRecentes?: Admissoes[]
   isLoading?: boolean
 }
 
@@ -24,7 +25,11 @@ export const DashboardSection = ({
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <DashboardCard title="Funcionários por departamento">
-            <DashboardChart funcionarioPorDepartamento={funcionariosPorDepartamento} />
+            {funcionariosPorDepartamento ? (
+              <DashboardChart funcionarioPorDepartamento={funcionariosPorDepartamento} />
+            ) : (
+              <EstadoIndisponivel />
+            )}
           </DashboardCard>
 
           <DashboardCard
@@ -38,18 +43,22 @@ export const DashboardSection = ({
               </NavLink>
             }
           >
-            <ul className="flex flex-col">
-              {admissoesRecentes.map((funcionario) => (
-                <ActivityItem
-                  key={funcionario.funcionarioId}
-                  id={funcionario.funcionarioId}
-                  nome={funcionario.funcionarioNome}
-                  departamento={funcionario.departamentoNome}
-                  cargo={funcionario.cargoNome}
-                  dataAdmissao={funcionario.dataAdmissao}
-                />
-              ))}
-            </ul>
+            {admissoesRecentes ? (
+              <ul className="flex flex-col">
+                {admissoesRecentes.map((funcionario) => (
+                  <ActivityItem
+                    key={funcionario.funcionarioId}
+                    id={funcionario.funcionarioId}
+                    nome={funcionario.funcionarioNome}
+                    departamento={funcionario.departamentoNome}
+                    cargo={funcionario.cargoNome}
+                    dataAdmissao={funcionario.dataAdmissao}
+                  />
+                ))}
+              </ul>
+            ) : (
+              <EstadoIndisponivel />
+            )}
           </DashboardCard>
         </div>
       )}
